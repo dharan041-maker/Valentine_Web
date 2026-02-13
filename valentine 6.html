@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9ec4, #ffcce6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2, h3 {
+  margin-top: 0;
+}
+
+button {
+  padding: 10px 18px;
+  margin: 8px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #555; color: white; }
+
+.hidden { display: none; }
+
+.slide-box {
+  background: #ffe6f2;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+img {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin-top: 15px;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+  <h2>Cutie 💕<br>Will you be my Valentine?</h2>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <br>
+  <button class="yes" onclick="sayYes()">Yes 😍</button>
+  <button class="no" onclick="sayNo()">No 😏</button>
+</div>
+
+<!-- NO PAGE -->
+<div id="noPage" class="hidden">
+  <h3>Before confirming No... 🥺</h3>
+  <img src="https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif">
+
+  <div class="slide-box" id="prosText">
+    Unlimited Hugs 🤗
+  </div>
+
+  <div class="slide-box">
+    Cons: I snore 😴
+  </div>
+
+  <button onclick="goHome()">Back</button>
+</div>
+
+<!-- YES PAGE -->
+<div id="yesPage" class="hidden">
+  <h2>Yayyyyyyy!!! 🎉💖</h2>
+  <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
+  <br>
+  <button onclick="showGift1()">🎁 Gift 1</button>
+  <button onclick="showGift2()">💌 Gift 2</button>
+  <br>
+  <button onclick="goHome()">Back</button>
+</div>
+
+<!-- GIFT 1 -->
+<div id="gift1" class="hidden">
+  <h3>Would you like to go for dinner? 🍽️</h3>
+  <img src="https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif">
+  <br>
+  <button onclick="showTransport('Car')">🚗 Car</button>
+  <button onclick="showTransport('Bike')">🏍 Bike</button>
+  <button onclick="showTransport('Walk')">🚶 Walk</button>
+  <br>
+  <button onclick="backToYes()">Back</button>
+</div>
+
+<!-- TRANSPORT PAGE -->
+<div id="transportPage" class="hidden">
+  <h3 id="transportText"></h3>
+  <img id="transportGif">
+  <br>
+  <button onclick="showGift1()">Back</button>
+</div>
+
+<!-- GIFT 2 -->
+<div id="gift2" class="hidden">
+  <h3>💖 Our First Valentine 💖</h3>
+  <img src="https://media.giphy.com/media/l0HlNQ03J5JxX6lva/giphy.gif">
+  <p>Celebrating our 1st Valentine after marriage.</p>
+  <p>Starting and ending my day with you is a dream come true.</p>
+  <p>Waking up next to you (with your snoring 😜) is cutest ever.</p>
+  <p>You are my cute annoying crybaby and I choose you everyday.</p>
+  <p>Cheers to many more Valentines 💕</p>
+  <button onclick="backToYes()">Back</button>
+</div>
+
+</div>
+
+<script>
+const pros = [
+  "Unlimited Hugs 🤗",
+  "I can bear the tantrums 😌",
+  "I do help sometimes 😉",
+  "Im paavam 🥺"
+];
+
+let index = 0;
+let interval;
+
+function hideAll() {
+  document.querySelectorAll(".container > div").forEach(el => el.classList.add("hidden"));
+  clearInterval(interval);
+}
+
+function sayYes() {
+  hideAll();
+  document.getElementById("yesPage").classList.remove("hidden");
+
+  confetti({
+    particleCount: 150,
+    spread: 100,
+    origin: { y: 0.6 }
+  });
+}
+
+function sayNo() {
+  hideAll();
+  document.getElementById("noPage").classList.remove("hidden");
+
+  interval = setInterval(() => {
+    index = (index + 1) % pros.length;
+    document.getElementById("prosText").innerText = pros[index];
+  }, 2000);
+}
+
+function goHome() {
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function showGift1() {
+  hideAll();
+  document.getElementById("gift1").classList.remove("hidden");
+}
+
+function showGift2() {
+  hideAll();
+  document.getElementById("gift2").classList.remove("hidden");
+}
+
+function backToYes() {
+  hideAll();
+  document.getElementById("yesPage").classList.remove("hidden");
+}
+
+function showTransport(type) {
+  hideAll();
+
+  let message = "";
+  let gif = "";
+
+  if (type === "Car") {
+    message = "Vandi ready va 🚗💨";
+    gif = "https://media.giphy.com/media/3o7TKtnuHOHHUjR38Y/giphy.gif";
+  } else if (type === "Bike") {
+    message = "Summa sonan poi car click panu 😜";
+    gif = "https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif";
+  } else {
+    message = "Click panra un guts appreciate panran 😎";
+    gif = "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif";
+  }
+
+  document.getElementById("transportText").innerText = message;
+  document.getElementById("transportGif").src = gif;
+  document.getElementById("transportPage").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
